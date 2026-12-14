@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estime o enquadramento no IBS e na CBS, a obrigação de NFS-e e o impacto fiscal da locação de imóveis em 2027.">
+<title>HERO | Simulador Fiscal de Locação 2027</title>
+<style>
+:root{color-scheme:light;--navy:#17263d;--muted:#4d5e70;--line:#dbe4eb;--blue:#1457c0;--pale:#eaf3ff;--white:#fff;--accent:#a8efd6;--page:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:1rem/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+header{background:#10233d;color:white;padding:23px 0 46px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:35px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.22rem;font-weight:850;letter-spacing:.08em}
+.mark{background:var(--accent);color:#10233d;display:grid;place-items:center;border-radius:8px;width:32px;height:32px;font-size:1rem;letter-spacing:0}
+nav a{color:#e4efff;font-size:.9rem}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.06;letter-spacing:-.045em;margin-bottom:14px;max-width:780px}
+header p{color:#cfdded;margin-bottom:0;max-width:66ch}
+main{padding:26px 0 36px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.stack{display:grid;gap:18px;min-width:0}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;min-width:0}
+h2{font-size:1.35rem;letter-spacing:-.025em;margin-bottom:7px;line-height:1.2}
+h3{font-size:1rem;margin-bottom:8px}
+p{margin-bottom:12px}.muted{color:var(--muted)}.small,small{font-size:.875rem}
+fieldset{min-width:0;border:0;padding:0;margin:18px 0 0}
+legend{font-weight:750;padding:0;margin-bottom:8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:640;font-size:.9rem;display:block}
+input,select{display:block;margin-top:5px;width:100%;min-height:44px;border:1px solid #aebecf;border-radius:8px;background:white;padding:8px 10px;color:var(--navy);font:inherit}
+input::placeholder{color:#64758a}select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#42556b 50%),linear-gradient(135deg,#42556b 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+summary{cursor:pointer;font-weight:690;color:#194788}details{margin-top:15px}details p{margin:8px 0 0}
+:focus-visible{outline:3px solid #2882dd;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+button{font:inherit;font-weight:700;border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer;border:1px solid #b8cce4;color:#18498c;background:white}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+button:hover{filter:brightness(.94)}
+.status{background:var(--pale);padding:14px;border-radius:10px;margin:15px 0;color:#173c70}
+.status[data-tone=in]{background:#dff5ec;color:#14543e}.status[data-tone=warn]{background:#fff2d7;color:#674508}
+.status p{margin-bottom:0}.status strong{display:block;margin-bottom:3px}
+.note{margin-bottom:0;color:var(--muted);font-size:.875rem}
+.rows{margin:12px 0 0}
+.rows div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0}
+.rows dt{color:var(--muted)}.rows dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.total{background:var(--pale);border-radius:10px;padding:13px;margin:14px 0 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.total strong{font-size:1.3rem;white-space:nowrap}
+a{color:#174d9d;text-underline-offset:3px}footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted)}#fontes{margin-top:18px}ul{padding-left:23px;margin-bottom:0}li+li{margin-top:4px}[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}header{padding-bottom:32px}nav{padding-bottom:25px}.card{padding:18px}}
+@media(max-width:380px){.fields{grid-template-columns:1fr}.total strong{font-size:1.1rem}}
+@media print{header{background:white;color:#17263d;padding-bottom:15px}header p,nav a{color:#17263d}.grid{display:block}.card{margin-bottom:10px;break-inside:avoid}.actions,nav a{display:none}body{background:white}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Cabeçalho"><span class="brand"><span class="mark" aria-hidden="true">H</span> HERO</span><a href="#fontes">Fontes e premissas</a></nav>
+    <h1>Simulador Fiscal de Locação 2027</h1>
+    <p>Descubra se sua carteira se enquadra no IBS e na CBS, quando a NFS-e pode ser exigida e quanto os novos tributos representam por imóvel.</p>
+  </div>
+</header>
+<main class="wrap">
+<div class="grid">
+  <form class="card" id="portfolio">
+    <h2>Dados da carteira</h2>
+    <p class="muted small">Informe os valores por locador. Inclua os aluguéis residenciais, comerciais e por temporada.</p>
+    <label for="profile">Perfil do locador</label>
+    <select id="profile">
+      <option value="pf">Pessoa física que explora apenas locação</option>
+      <option value="regular">Pessoa jurídica no regime regular confirmado</option>
+      <option value="review">Outro perfil ou regime a confirmar</option>
+    </select>
+    <div id="pf-fields">
+      <fieldset>
+        <legend>Fechamento de 2026</legend>
+        <div class="fields">
+          <label>Imóveis distintos locados<input id="prior-count" name="prior-count" type="number" min="0" max="1000000" step="1" placeholder="Ex. 4"></label>
+          <label>Receita recebida (R$)<input id="prior-income" name="prior-income" type="text" inputmode="decimal" maxlength="24" pattern="[0-9., ]+" placeholder="Ex. 270.000,00"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Acompanhamento de 2027 <span class="muted small">(opcional)</span></legend>
+        <div class="fields">
+          <label>Imóveis já locados<input id="current-count" name="current-count" type="number" min="0" max="1000000" step="1" placeholder="Ex. 4"></label>
+          <label>Receita já recebida (R$)<input id="current-income" name="current-income" type="text" inputmode="decimal" maxlength="24" pattern="[0-9., ]+" placeholder="Ex. 100.000,00"></label>
+          <label>Imóveis projetados no ano<input id="projected-count" name="projected-count" type="number" min="0" max="1000000" step="1" placeholder="Ex. 5"></label>
+          <label>Receita total projetada (R$)<input id="projected-income" name="projected-income" type="text" inputmode="decimal" maxlength="24" pattern="[0-9., ]+" placeholder="Ex. 330.000,00"></label>
+        </div>
+      </fieldset>
+      <details><summary>Como contar os imóveis</summary><p class="muted small">Conte cada unidade autônoma locada uma vez por ano, mesmo com contratos sucessivos ou sem matrícula própria. Durante o período analisado, inclua unidades que chegaram a ser locadas, ainda que hoje estejam vagas. Em copropriedade, considere a receita proporcional à sua fração ideal.</p></details>
+    </div>
+    <div class="actions">
+      <button class="primary" type="submit">Simular carteira</button>
+      <button id="example" type="button">Carregar exemplo</button>
+      <button id="clear-form" type="reset">Limpar</button>
+    </div>
+  </form>
+  <div class="stack">
+    <section class="card" aria-labelledby="diagnostic-title">
+      <h2 id="diagnostic-title">Diagnóstico de 2027</h2>
+      <div role="status" class="status" id="diagnostic" data-tone="neutral">
+        <strong>Preencha os dados da carteira</strong>
+        <p>Use o exemplo para testar uma carteira fictícia.</p>
+      </div>
+      <p id="invoice" class="small" hidden></p>
+      <p id="projection" class="small" hidden></p>
+      <p id="threshold-note" class="note"></p>
+    </section>
+    <section class="card" aria-labelledby="estimate-title">
+      <h2 id="estimate-title">Estimativa por imóvel</h2>
+      <p class="muted small">Calcule uma operação no regime regular de 2027.</p>
+      <form id="operation">
+        <label for="rental">Tipo de locação</label>
+        <select id="rental">
+          <option value="residential">Residencial comum</option>
+          <option value="commercial">Comercial</option>
+          <option value="seasonal">Temporada residencial de até 90 dias ininterruptos</option>
+        </select>
+        <label id="amount-label" for="amount" style="margin-top:12px">Aluguel tributável do mês (R$)</label>
+        <input id="amount" type="text" inputmode="decimal" maxlength="24" placeholder="Ex. 5.000,00" aria-describedby="amount-help">
+        <p id="amount-help" class="note" style="margin-top:6px">Informe o aluguel sem IPTU, emolumentos do imóvel ou condomínio que estejam incluídos na cobrança.</p>
+        <button class="primary" type="submit" style="margin-top:13px">Calcular valor</button>
+      </form>
+      <div id="estimate" role="status" hidden></div>
+      <p class="note" style="margin-top:13px">Estimativa antes de créditos, sem IRPF ou tributos sobre a renda. Contratos elegíveis à opção de 3,65% do art. 487 exigem análise própria.</p>
+    </section>
+  </div>
+</div>
+<section class="card" id="fontes" aria-labelledby="sources-title">
+  <h2 id="sources-title">Fontes e premissas</h2>
+  <p class="muted small" id="version"></p>
+  <ul class="small">
+    <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/cartilhas/cartilha_receita_federal_locacao_imoveis.pdf">Receita Federal — cartilha de locação de imóveis</a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm">LC 214/2025 — arts. 251, 253, 255, 260, 261, 280–281, 344, 347 e 487</a></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm">Decreto 12.955/2026 — arts. 382 e 383</a></li>
+    <li><a href="https://legis.senado.gov.br/norma/44612226/publicacao/44616287">Resolução do Senado Federal 61/2026 — CBS em 2027</a></li>
+    <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma">Receita Federal — cronograma da NFS-e de locação</a></li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap small">HERO.IA · Simulação educativa. Os valores digitados são processados no navegador.</div></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
