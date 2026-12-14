@@ -32,6 +32,9 @@ summary{cursor:pointer;font-weight:690;color:#194788}details{margin-top:15px}det
 :focus-visible{outline:3px solid #2882dd;outline-offset:3px}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
 button{font:inherit;font-weight:700;border-radius:9px;min-height:44px;padding:8px 14px;cursor:pointer;border:1px solid #b8cce4;color:#18498c;background:white}
+.actions-secondary{display:flex;flex:0 0 100%;flex-wrap:wrap;gap:9px}
+.hub-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #d9a900;border-radius:9px;background:#ffdb45;color:#17263d;font-weight:750;text-decoration:none}
+.hub-link:hover{background:#f5cb28}
 .primary{background:var(--blue);border-color:var(--blue);color:white}
 button:hover{filter:brightness(.94)}
 .status{background:var(--pale);padding:14px;border-radius:10px;margin:15px 0;color:#173c70}
@@ -90,7 +93,10 @@ a{color:#174d9d;text-underline-offset:3px}footer{border-top:1px solid var(--line
     <div class="actions">
       <button class="primary" type="submit">Simular carteira</button>
       <button id="example" type="button">Carregar exemplo</button>
-      <button id="clear-form" type="reset">Limpar</button>
+      <div class="actions-secondary">
+        <button id="clear-form" type="reset">Limpar</button>
+        <a class="hub-link" href="https://hero.ia.br/Linktree/" target="_blank" rel="noopener">EXPLORAR +OPÇÕES</a>
+      </div>
     </div>
   </form>
   <div class="stack">
